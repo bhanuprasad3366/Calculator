@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body
+        {
+            height: 100vh;
+            width: 100%;
+            overflow: scroll;
+        }
+        td
+        {
+            text-align: center;
+            background-color: transparent;
+             border: 1px solid black; 
+             border-radius: 20px;
+        }
+        button
+        {
+            width: 100%;
+             height: 35px;
+             background: greenyellow;
+             border-radius: 20px;
+             border: none;
+        }
+        button:hover
+        {
+            background-color: gold;
+        }
+        table{
+            margin: 100px auto;
+            border-radius: 20px;
+            border: 2px solid black;
+        }
+    </style>
+</head>
+
+<body>
+    <table height="200" width="400">
+        <tbody>
+            <tr border="1">
+                <td colspan="4"><h1 id="ans"></h1></td>
+            </tr>
+            <tr>
+                <td><button value="C" onclick="funcalc(event)">C</button></td>
+                <td><button value="/" onclick="funcalc(event)">/</button></td>
+                <td><button value="*" onclick="funcalc(event)">*</button></td>
+                <td><button value="-" onclick="funcalc(event)">-</button></td>
+            </tr>
+            <tr>
+                <td><button value="7" onclick="funcalc(event)">7</button></td>
+                <td><button value="8" onclick="funcalc(event)">8</button></td>
+                <td><button value="9" onclick="funcalc(event)">9</button></td>
+                <td><button value="+" onclick="funcalc(event)">+</button></td>
+            </tr>
+            <tr>
+                <td><button value="4" onclick="funcalc(event)">4</button></td>
+                <td><button value="5" onclick="funcalc(event)">5</button></td>
+                <td><button value="6" onclick="funcalc(event)">6</button></td>
+                <td><button value="=" onclick="funcalc(event)">=</button></td>
+            </tr>
+            <tr>
+                 <td><button value="1" onclick="funcalc(event)">1</button></td>
+                <td><button value="2" onclick="funcalc(event)">2</button></td>
+                <td><button value="3" onclick="funcalc(event)">3</button></td>
+                <td><button value="0" onclick="funcalc(event)">0</button></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        function funcalc(event)
+        {
+           let a=event.target.value
+           let h1ref=document.getElementById("ans")
+           if(a=='=')
+           {
+            try{
+                   h1ref.innerText=eval(h1ref.innerText)
+            }
+            catch
+            {
+                h1ref.innerHTML="Error"
+            }
+          
+           }
+           else if(a=='C')
+           
+           {
+              h1ref.innerText=""
+           }
+           else { 
+           h1ref.innerText=h1ref.innerText+a
+           }
+          
+        }
+    
+
+    </script>
+</body>
+</html>
